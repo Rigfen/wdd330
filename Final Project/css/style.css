@@ -1,13 +1,16 @@
 
-/* ===================================
+/* ==========================================
    SKYRIDGE - MAIN STYLESHEET
-   WDD 330 Final Project
-=================================== */
+   WDD 330 FINAL PROJECT
+========================================== */
 
-/* Google Fonts */
+/* GOOGLE FONTS */
+
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap");
 
-/* COLOR VARIABLES */
+/* ==========================================
+   COLOR VARIABLES
+========================================== */
 
 :root {
   --primary-color: #176b87;
@@ -22,7 +25,9 @@
   --body-font: "Roboto", sans-serif;
 }
 
-/* GENERAL STYLING */
+/* ==========================================
+   GENERAL STYLES
+========================================== */
 
 * {
   box-sizing: border-box;
@@ -66,20 +71,31 @@ main {
   margin: 35px auto;
 }
 
-/* ===================================
+/* Make only the homepage full width */
+
+body:has(.hero) main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* ==========================================
    HEADER
-=================================== */
+========================================== */
 
 #main-header {
   background-color: var(--primary-color);
   color: var(--white);
   padding: 20px 5%;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
 }
+
+/* LOGO */
 
 .logo a {
   font-family: var(--heading-font);
@@ -92,10 +108,12 @@ main {
   color: var(--secondary-color);
 }
 
+/* NAVIGATION */
+
 #main-header nav {
   display: flex;
-  gap: 20px;
   align-items: center;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
@@ -117,21 +135,25 @@ main {
 }
 
 .search-form input {
+  min-width: 0;
   padding: 10px 12px;
+
   border: 1px solid var(--border-color);
   border-radius: 5px;
   font-size: 14px;
-  min-width: 0;
 }
 
 .search-form button {
   background-color: var(--accent-color);
   color: var(--text-color);
+
   border: none;
-  padding: 10px 16px;
   border-radius: 5px;
+  padding: 10px 16px;
+
   cursor: pointer;
   font-weight: bold;
+
   transition: background-color 0.3s ease;
 }
 
@@ -139,21 +161,25 @@ main {
   background-color: var(--secondary-color);
 }
 
-/* ===================================
+/* ==========================================
    BUTTONS
-=================================== */
+========================================== */
 
 .btn,
 .primary-button {
   display: inline-block;
   padding: 12px 24px;
+
   background-color: var(--primary-color);
   color: var(--white);
+
   border: none;
   border-radius: 6px;
+
   cursor: pointer;
   font-weight: bold;
   text-align: center;
+
   transition:
     background-color 0.3s ease,
     transform 0.3s ease;
@@ -166,86 +192,196 @@ main {
   transform: translateY(-3px);
 }
 
-/* ===================================
-   HOMEPAGE
-=================================== */
+/* ==========================================
+   HOMEPAGE HERO
+========================================== */
 
 .hero {
-  background: linear-gradient(
-    135deg,
-    var(--primary-color),
-    var(--secondary-color)
-  );
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  min-height: 520px;
+
+  margin: 0;
+  padding: 60px 8%;
+
+  border-radius: 0;
+
+  text-align: left;
   color: var(--white);
-  padding: 80px 30px;
-  border-radius: 12px;
-  text-align: center;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 50, 70, 0.88),
+      rgba(23, 107, 135, 0.18)
+    ),
+    url("/images/paragliding-hero.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* HERO TEXT */
+
+.hero-content {
+  position: relative;
+  max-width: 620px;
 }
 
 .hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
   color: var(--white);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.15;
   margin-bottom: 15px;
 }
 
-.hero p {
-  font-size: 18px;
-  max-width: 650px;
-  margin: 0 auto 25px;
+.hero h1 span {
+  color: var(--secondary-color);
 }
+
+.hero p {
+  max-width: 580px;
+  margin: 20px 0 30px;
+  font-size: 1.2rem;
+}
+
+/* HERO BUTTONS */
 
 .hero-buttons {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: flex-start;
   gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero .btn {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+}
+
+.hero .btn:hover {
+  background-color: var(--secondary-color);
+}
+
+/* ==========================================
+   HOMEPAGE FEATURE SECTION
+========================================== */
+
+.explore-section {
+  width: 90%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 45px 0;
+}
+
+.explore-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
+
   margin: 40px 0;
 }
 
+/* FEATURE CARDS */
+
 .feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
   background-color: var(--white);
   padding: 25px;
+
   border-radius: 10px;
   text-align: center;
+
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* ===================================
-   WING & EQUIPMENT EXPLORER
-=================================== */
+.feature-card .btn {
+  margin-top: auto;
+}
+
+/* ==========================================
+   ABOUT SKYRIDGE
+========================================== */
+
+.about-section {
+  width: 90%;
+  max-width: 900px;
+
+  margin: 40px auto 60px;
+  padding: 30px;
+
+  background-color: var(--white);
+
+  border-left: 5px solid var(--secondary-color);
+  border-radius: 8px;
+}
+
+.about-section h2 {
+  margin-top: 0;
+}
+
+.about-section p {
+  line-height: 1.8;
+}
+
+/* ==========================================
+   WINGS & EQUIPMENT EXPLORER
+========================================== */
+
+/* PAGE TITLES */
 
 .page-title {
   text-align: center;
   margin: 30px 0;
 }
 
+/* SEARCH AND FILTER CONTROLS */
+
 .filter-container {
   display: flex;
   justify-content: center;
   gap: 15px;
   flex-wrap: wrap;
+
   margin-bottom: 30px;
 }
 
 .filter-container input,
 .filter-container select {
+  min-width: 180px;
   padding: 12px;
+
   border: 1px solid var(--border-color);
   border-radius: 6px;
+
   font-size: 15px;
-  min-width: 180px;
 }
+
+/* PRODUCT GRID */
 
 .product-grid,
 .wing-grid,
@@ -255,17 +391,24 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
+
   margin-top: 25px;
 }
+
+/* PRODUCT CARDS */
 
 .product-card,
 .wing-card,
 .equipment-card {
   background-color: var(--white);
-  border-radius: 10px;
-  overflow: hidden;
+
   border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  overflow: hidden;
+
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
@@ -278,13 +421,18 @@ main {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
+/* PRODUCT IMAGES */
+
 .product-card img,
 .wing-card img,
 .equipment-card img {
+  display: block;
   width: 100%;
   height: 200px;
   object-fit: cover;
 }
+
+/* CARD INFORMATION */
 
 .card-content {
   padding: 20px;
@@ -294,33 +442,50 @@ main {
   margin-top: 0;
 }
 
+/* WING CERTIFICATION */
+
 .certification {
   display: inline-block;
   padding: 5px 12px;
+
   background-color: var(--secondary-color);
   color: var(--text-color);
+
   border-radius: 20px;
+
   font-size: 13px;
   font-weight: bold;
 }
 
-/* ===================================
+/* ==========================================
    FAVORITES
-=================================== */
+========================================== */
+
+/* FAVORITE BUTTON */
 
 .favorite-btn {
   background-color: var(--accent-color);
+  color: var(--text-color);
+
   border: none;
   border-radius: 6px;
+
   padding: 10px 15px;
+
   cursor: pointer;
   font-weight: bold;
-  transition: background-color 0.3s ease;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
 }
 
 .favorite-btn:hover {
   background-color: var(--secondary-color);
+  transform: translateY(-2px);
 }
+
+/* FAVORITES GRID */
 
 .favorites-grid,
 #favorites-list {
@@ -329,45 +494,57 @@ main {
   gap: 25px;
 }
 
-/* ===================================
+/* ==========================================
    LAUNCH SITE FINDER
-=================================== */
+========================================== */
+
+/* LEAFLET MAP */
 
 .map-container,
 #map {
   width: 100%;
   height: 450px;
+
+  margin: 25px 0;
+
   border: 2px solid var(--secondary-color);
   border-radius: 10px;
+
   overflow: hidden;
-  margin: 25px 0;
 }
+
+/* LOCATION DETAILS */
 
 .location-card,
 #location-details {
   background-color: var(--white);
+
   padding: 20px;
-  border-radius: 10px;
-  border: 1px solid var(--border-color);
   margin-bottom: 20px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
 }
 
 .location-card h3 {
   margin-top: 0;
 }
 
-/* ===================================
+/* ==========================================
    LOADING ANIMATION
-=================================== */
+========================================== */
 
 .loading-spinner {
   width: 45px;
   height: 45px;
+
+  margin: 30px auto;
+
   border: 5px solid var(--border-color);
   border-top: 5px solid var(--primary-color);
   border-radius: 50%;
+
   animation: spin 1s linear infinite;
-  margin: 30px auto;
 }
 
 @keyframes spin {
@@ -376,15 +553,17 @@ main {
   }
 }
 
-/* ===================================
+/* ==========================================
    FOOTER
-=================================== */
+========================================== */
 
 #main-footer {
   background-color: var(--primary-color);
   color: var(--white);
+
   text-align: center;
   padding: 20px;
+
   margin-top: 50px;
 }
 
@@ -392,9 +571,9 @@ main {
   margin: 0;
 }
 
-/* ===================================
-   RESPONSIVE DESIGN
-=================================== */
+/* ==========================================
+   TABLET RESPONSIVE DESIGN
+========================================== */
 
 @media (max-width: 900px) {
   #main-header {
@@ -418,10 +597,18 @@ main {
   }
 }
 
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
 @media (max-width: 600px) {
+  /* GENERAL */
+
   main {
     width: 94%;
   }
+
+  /* HEADER */
 
   .logo a {
     font-size: 24px;
@@ -432,6 +619,8 @@ main {
     gap: 10px;
   }
 
+  /* SEARCH BAR */
+
   .search-form {
     width: 100%;
   }
@@ -440,13 +629,23 @@ main {
     flex: 1;
   }
 
+  /* HOMEPAGE HERO */
+
   .hero {
-    padding: 45px 20px;
+    min-height: 400px;
+    padding: 45px 24px;
+    background-position: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
   }
 
   .hero p {
-    font-size: 16px;
+    font-size: 1rem;
   }
+
+  /* FEATURE CARDS */
 
   .feature-grid,
   .product-grid,
@@ -459,6 +658,8 @@ main {
     grid-template-columns: 1fr;
   }
 
+  /* FILTERS */
+
   .filter-container {
     flex-direction: column;
   }
@@ -468,10 +669,35 @@ main {
     width: 100%;
   }
 
+  /* LOCATION MAP */
+
+  .map-container,
   #map {
     height: 350px;
   }
+
+  /* ABOUT SECTION */
+
+  .about-section {
+    padding: 20px;
+  }
 }
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+/* KEYBOARD FOCUS */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   *,
