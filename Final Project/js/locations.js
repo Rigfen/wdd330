@@ -1,15 +1,33 @@
+
 import { loadHeaderFooter } from "./utils.js";
-import { getElevation } from "./api.js";
+import { getElevation, getLaunchSites } from "./api.js";
 
 loadHeaderFooter().catch(console.error);
 
-async function testElevation() {
+// Test both APIs
+async function testLaunchSites() {
   try {
-    const elevation = await getElevation(52.52, 13.41);
-    console.log("Elevation:", elevation, "meters");
+    const sites = await getLaunchSites();
+
+    console.log("Launch sites found:", sites.length);
+    console.log("Launch site data:", sites);
+
+    if (sites.length > 0) {
+      const site = sites[0];
+
+      const latitude = site.lat ?? site.center?.lat;
+      const longitude = site.lon ?? site.center?.lon;
+
+      const elevation = await getElevation(
+        latitude,
+        longitude
+      );
+
+      console.log("Elevation:", elevation, "meters");
+    }
   } catch (error) {
-    console.error("Elevation API error:", error);
+    console.error("API error:", error);
   }
 }
 
-testElevation();
+testLaunchSites();
