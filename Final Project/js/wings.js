@@ -26,14 +26,15 @@ async function loadWings() {
   }
 }
 
-// Create the wing cards dynamically
+
 function displayWings(wings) {
   const wingList = document.querySelector("#wing-list");
   const status = document.querySelector("#wing-status");
 
   wingList.replaceChildren();
 
-  status.textContent = `${wings.length} wing${wings.length === 1 ? "" : "s"} found`;
+  status.textContent =
+    `${wings.length} wing${wings.length === 1 ? "" : "s"} found`;
 
   if (wings.length === 0) {
     status.textContent = "No wings match your search.";
@@ -41,31 +42,51 @@ function displayWings(wings) {
   }
 
   wings.forEach((wing) => {
+    // Create the wing card
     const card = document.createElement("article");
     card.className = "wing-card";
 
+    // Create the wing picture
+    const image = document.createElement("img");
+    image.src = wing.image;
+    image.alt = `${wing.manufacturer} ${wing.model} paraglider`;
+    image.loading = "lazy";
+
+    // Create card content
     const content = document.createElement("div");
     content.className = "card-content";
 
+    // Manufacturer and model
     const title = document.createElement("h3");
-    title.textContent = `${wing.manufacturer} ${wing.model}`;
+    title.textContent =
+      `${wing.manufacturer} ${wing.model}`;
 
+    // Certification
     const certification = document.createElement("span");
     certification.className = "certification";
     certification.textContent = wing.certification;
 
+    // Category
     const category = document.createElement("p");
     category.textContent = `Category: ${wing.category}`;
 
+    // Description
     const description = document.createElement("p");
     description.textContent = wing.description;
 
-    content.append(title, certification, category, description);
+    // Put everything into the card
+    content.append(
+      title,
+      certification,
+      category,
+      description
+    );
 
-    card.append(content);
+    card.append(image, content);
     wingList.append(card);
   });
 }
+
 
 // Search and filter wings
 function filterWings() {

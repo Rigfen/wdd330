@@ -1,0 +1,30 @@
+
+[
+  {
+    "id": 1,
+    "manufacturer": "Ozone",
+    "model": "Mojo 6",
+    "certification": "EN-A",
+    "category": "Beginner",
+    "description": "A beginner-oriented paragliding wing.",
+    "image": "/images/wings/ozone-mojo-6.jpg"
+  },
+  {
+    "id": 2,
+    "manufacturer": "Advance",
+    "model": "Alpha 8",
+    "certification": "EN-A",
+    "category": "Beginner",
+    "description": "A wing designed for training and early progression.",
+    "image": "/images/wings/advance-alpha-8.jpg"
+  },
+  {
+    "id": 3,
+    "manufacturer": "Gin",
+    "model": "Bolero 7",
+    "certification": "EN-A",
+    "category": "Beginner",
+    "description": "A wing intended for beginner pilots and training.",
+    "image": "/images/wings/gin-bolero-7.jpg"
+  }
+]
