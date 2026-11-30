@@ -1,16 +1,4 @@
-
-/* ==========================================
-   SKYRIDGE - MAIN STYLESHEET
-   WDD 330 FINAL PROJECT
-========================================== */
-
-/* GOOGLE FONTS */
-
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap");
-
-/* ==========================================
-   COLOR VARIABLES
-========================================== */
 
 :root {
   --primary-color: #176b87;
@@ -24,10 +12,6 @@
   --heading-font: "Montserrat", sans-serif;
   --body-font: "Roboto", sans-serif;
 }
-
-/* ==========================================
-   GENERAL STYLES
-========================================== */
 
 * {
   box-sizing: border-box;
@@ -71,17 +55,11 @@ main {
   margin: 35px auto;
 }
 
-/* Make only the homepage full width */
-
 body:has(.hero) main {
   width: 100%;
   max-width: none;
   margin: 0;
 }
-
-/* ==========================================
-   HEADER
-========================================== */
 
 #main-header {
   background-color: var(--primary-color);
@@ -94,8 +72,6 @@ body:has(.hero) main {
   gap: 20px;
   flex-wrap: wrap;
 }
-
-/* LOGO */
 
 .logo a {
   font-family: var(--heading-font);
@@ -126,8 +102,6 @@ body:has(.hero) main {
 #main-header nav a:hover {
   color: var(--secondary-color);
 }
-
-/* HEADER SEARCH BAR */
 
 .search-form {
   display: flex;
@@ -192,10 +166,6 @@ body:has(.hero) main {
   transform: translateY(-3px);
 }
 
-/* ==========================================
-   HOMEPAGE HERO
-========================================== */
-
 .hero {
   position: relative;
 
@@ -215,19 +185,13 @@ body:has(.hero) main {
   color: var(--white);
 
   background:
-    linear-gradient(
-      90deg,
-      rgba(16, 50, 70, 0.88),
-      rgba(23, 107, 135, 0.18)
-    ),
+    linear-gradient(90deg, rgba(16, 50, 70, 0.88), rgba(23, 107, 135, 0.18)),
     url("/images/paragliding-hero.jpg");
 
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
-
-/* HERO TEXT */
 
 .hero-content {
   position: relative;
@@ -251,8 +215,6 @@ body:has(.hero) main {
   font-size: 1.2rem;
 }
 
-/* HERO BUTTONS */
-
 .hero-buttons {
   display: flex;
   justify-content: flex-start;
@@ -268,10 +230,6 @@ body:has(.hero) main {
 .hero .btn:hover {
   background-color: var(--secondary-color);
 }
-
-/* ==========================================
-   HOMEPAGE FEATURE SECTION
-========================================== */
 
 .explore-section {
   width: 90%;
@@ -293,8 +251,6 @@ body:has(.hero) main {
 
   margin: 40px 0;
 }
-
-/* FEATURE CARDS */
 
 .feature-card {
   display: flex;
@@ -323,10 +279,6 @@ body:has(.hero) main {
   margin-top: auto;
 }
 
-/* ==========================================
-   ABOUT SKYRIDGE
-========================================== */
-
 .about-section {
   width: 90%;
   max-width: 900px;
@@ -348,18 +300,10 @@ body:has(.hero) main {
   line-height: 1.8;
 }
 
-/* ==========================================
-   WINGS & EQUIPMENT EXPLORER
-========================================== */
-
-/* PAGE TITLES */
-
 .page-title {
   text-align: center;
   margin: 30px 0;
 }
-
-/* SEARCH AND FILTER CONTROLS */
 
 .filter-container {
   display: flex;
@@ -381,8 +325,6 @@ body:has(.hero) main {
   font-size: 15px;
 }
 
-/* PRODUCT GRID */
-
 .product-grid,
 .wing-grid,
 .equipment-grid,
@@ -394,8 +336,6 @@ body:has(.hero) main {
 
   margin-top: 25px;
 }
-
-/* PRODUCT CARDS */
 
 .product-card,
 .wing-card,
@@ -421,8 +361,6 @@ body:has(.hero) main {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* PRODUCT IMAGES */
-
 .product-card img,
 .wing-card img,
 .equipment-card img {
@@ -432,8 +370,6 @@ body:has(.hero) main {
   object-fit: cover;
 }
 
-/* CARD INFORMATION */
-
 .card-content {
   padding: 20px;
 }
@@ -441,8 +377,6 @@ body:has(.hero) main {
 .card-content h3 {
   margin-top: 0;
 }
-
-/* WING CERTIFICATION */
 
 .certification {
   display: inline-block;
@@ -456,12 +390,6 @@ body:has(.hero) main {
   font-size: 13px;
   font-weight: bold;
 }
-
-/* ==========================================
-   FAVORITES
-========================================== */
-
-/* FAVORITE BUTTON */
 
 .favorite-btn {
   background-color: var(--accent-color);
@@ -485,20 +413,12 @@ body:has(.hero) main {
   transform: translateY(-2px);
 }
 
-/* FAVORITES GRID */
-
 .favorites-grid,
 #favorites-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 25px;
 }
-
-/* ==========================================
-   LAUNCH SITE FINDER
-========================================== */
-
-/* LEAFLET MAP */
 
 .map-container,
 #map {
@@ -512,8 +432,6 @@ body:has(.hero) main {
 
   overflow: hidden;
 }
-
-/* LOCATION DETAILS */
 
 .location-card,
 #location-details {
@@ -529,10 +447,6 @@ body:has(.hero) main {
 .location-card h3 {
   margin-top: 0;
 }
-
-/* ==========================================
-   LOADING ANIMATION
-========================================== */
 
 .loading-spinner {
   width: 45px;
@@ -553,10 +467,6 @@ body:has(.hero) main {
   }
 }
 
-/* ==========================================
-   FOOTER
-========================================== */
-
 #main-footer {
   background-color: var(--primary-color);
   color: var(--white);
@@ -570,10 +480,6 @@ body:has(.hero) main {
 #main-footer p {
   margin: 0;
 }
-
-/* ==========================================
-   TABLET RESPONSIVE DESIGN
-========================================== */
 
 @media (max-width: 900px) {
   #main-header {
@@ -597,18 +503,10 @@ body:has(.hero) main {
   }
 }
 
-/* ==========================================
-   MOBILE RESPONSIVE DESIGN
-========================================== */
-
 @media (max-width: 600px) {
-  /* GENERAL */
-
   main {
     width: 94%;
   }
-
-  /* HEADER */
 
   .logo a {
     font-size: 24px;
@@ -619,8 +517,6 @@ body:has(.hero) main {
     gap: 10px;
   }
 
-  /* SEARCH BAR */
-
   .search-form {
     width: 100%;
   }
@@ -628,8 +524,6 @@ body:has(.hero) main {
   .search-form input {
     flex: 1;
   }
-
-  /* HOMEPAGE HERO */
 
   .hero {
     min-height: 400px;
@@ -645,8 +539,6 @@ body:has(.hero) main {
     font-size: 1rem;
   }
 
-  /* FEATURE CARDS */
-
   .feature-grid,
   .product-grid,
   .wing-grid,
@@ -658,8 +550,6 @@ body:has(.hero) main {
     grid-template-columns: 1fr;
   }
 
-  /* FILTERS */
-
   .filter-container {
     flex-direction: column;
   }
@@ -669,25 +559,15 @@ body:has(.hero) main {
     width: 100%;
   }
 
-  /* LOCATION MAP */
-
   .map-container,
   #map {
     height: 350px;
   }
 
-  /* ABOUT SECTION */
-
   .about-section {
     padding: 20px;
   }
 }
-
-/* ==========================================
-   ACCESSIBILITY
-========================================== */
-
-/* KEYBOARD FOCUS */
 
 a:focus-visible,
 button:focus-visible,
@@ -696,8 +576,6 @@ select:focus-visible {
   outline: 3px solid var(--accent-color);
   outline-offset: 3px;
 }
-
-/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   *,

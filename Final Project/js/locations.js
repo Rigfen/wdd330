@@ -1,8 +1,15 @@
-
 import { loadHeaderFooter } from "./utils.js";
+import { getElevation } from "./api.js";
 
-// Load the shared SkyRidge header and footer
 loadHeaderFooter().catch(console.error);
 
-// Temporary test
-console.log("SkyRidge Launch Sites page loaded!");
+async function testElevation() {
+  try {
+    const elevation = await getElevation(52.52, 13.41);
+    console.log("Elevation:", elevation, "meters");
+  } catch (error) {
+    console.error("Elevation API error:", error);
+  }
+}
+
+testElevation();
