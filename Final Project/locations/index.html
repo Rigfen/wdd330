@@ -5,18 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SkyRidge | Launch Sites</title>
     <link rel="stylesheet" href="/css/style.css" />
+    
     <link rel="icon" type="image/svg+xml" href="/public/images/favicon.ico" />
+    
     <script type="module" src="/js/locations.js"></script>
   </head>
   <body>
     <div id="main-header"></div>
 
-    <main>
-      <h1>Paragliding Launch Site Finder</h1>
+   <main>
+  <section class="page-title">
+    <h1>Paragliding Launch Site Finder</h1>
+    <p>Explore real paragliding launch sites and their terrain elevations.</p>
+  </section>
 
-      <div id="map"></div>
-      <div id="location-details"></div>
-    </main>
+  
+  <p id="location-status" role="status"></p>
+
+  <div id="map"></div>
+
+  
+  <div id="location-details"></div>
+
+  
+  <section id="location-list" aria-label="Launch site results"></section>
+</main>
 
     <div id="main-footer"></div>
   </body>

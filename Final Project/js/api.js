@@ -1,24 +1,10 @@
-export async function getElevation(latitude, longitude) {
-  const url =
-    `https://api.open-meteo.com/v1/elevation` +
-    `?latitude=${latitude}&longitude=${longitude}`;
 
-  const response = await fetch(url);
+const OVERPASS_URL = "https://overpass.private.coffee/api/interpreter";
+const ELEVATION_URL = "https://api.open-meteo.com/v1/elevation";
 
-  if (!response.ok) {
-    throw new Error("Unable to retrieve elevation.");
-  }
-
-  const data = await response.json();
-
-  return data.elevation[0];
-}
-
-const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
-
-// API 2: Retrieve paragliding launch sites
+// API 1: Find paragliding launch sites
 export async function getLaunchSites() {
-  // Sample search area in the Swiss Alps
+  // Sample area in the Swiss Alps
   const query = `
     [out:json][timeout:25];
     (
@@ -33,16 +19,42 @@ export async function getLaunchSites() {
 
   const response = await fetch(OVERPASS_URL, {
     method: "POST",
-    body: new URLSearchParams({
-      data: query,
-    }),
+    body: new URLSearchParams({ data: query }),
   });
 
   if (!response.ok) {
-    throw new Error("Unable to retrieve launch sites.");
+    throw new Error(`Overpass API error: ${response.status}`);
   }
 
   const data = await response.json();
 
-  return data.elements;
+  return data.elements
+    .map((site) => ({
+      id: `${site.type}-${site.id}`,
+      name: site.tags?.name || "Unnamed launch site",
+      latitude: site.lat ?? site.center?.lat,
+      longitude: site.lon ?? site.center?.lon,
+    }))
+    .filter(
+      (site) =>
+        Number.isFinite(site.latitude) &&
+        Number.isFinite(site.longitude)
+    );
+}
+
+// API 2: Get elevation for coordinates
+export async function getElevation(latitude, longitude) {
+  const url =
+    `${ELEVATION_URL}?latitude=${latitude}` +
+    `&longitude=${longitude}`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Elevation API error: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data.elevation?.[0] ?? null;
 }
