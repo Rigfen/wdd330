@@ -1,4 +1,4 @@
-const OVERPASS_URL = "https://overpass.private.coffee/api/interpreter";
+const OVERPASS_URL = "/overpass/api/interpreter";
 const ELEVATION_URL = "https://api.open-meteo.com/v1/elevation";
 
 // API 1: Find paragliding launch sites
