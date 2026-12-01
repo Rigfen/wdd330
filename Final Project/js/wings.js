@@ -87,7 +87,6 @@ function displayWings(wings) {
   });
 }
 
-
 // Search and filter wings
 function filterWings() {
   const search = document
@@ -120,3 +119,4 @@ document
 
 // Start the page
 loadWings();
+card.append(content);

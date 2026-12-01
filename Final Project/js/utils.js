@@ -1,6 +1,18 @@
 export async function loadHeaderFooter() {
   const base = import.meta.env.BASE_URL;
 
+
+  // Add SkyRidge favicon to the browser tab
+  if (!document.querySelector('link[rel="icon"]')) {
+    const favicon = document.createElement("link");
+
+    favicon.rel = "icon";
+    favicon.type = "image/svg+xml";
+    favicon.href = "/favicon.ico";
+
+    document.head.appendChild(favicon);
+  }
+
   // Load header and footer files
   const [headerResponse, footerResponse] = await Promise.all([
     fetch(`${base}partials/header.html`),
