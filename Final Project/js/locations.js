@@ -1,4 +1,3 @@
-
 import { loadHeaderFooter } from "./utils.js";
 import { getElevation, getLaunchSites } from "./api.js";
 
@@ -18,10 +17,7 @@ async function testLaunchSites() {
       const latitude = site.lat ?? site.center?.lat;
       const longitude = site.lon ?? site.center?.lon;
 
-      const elevation = await getElevation(
-        latitude,
-        longitude
-      );
+      const elevation = await getElevation(latitude, longitude);
 
       console.log("Elevation:", elevation, "meters");
     }

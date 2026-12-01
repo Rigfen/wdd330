@@ -3,19 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkyRidge | Wings</title>
-    <script type="module" crossorigin src="/assets/wings-CUYCtjQy.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/utils-Dx5-vPzU.js">
+
+    <title>SkyRidge | Wing Explorer</title>
+
+    <meta
+      name="description"
+      content="Explore paragliding wings, search manufacturers and models, and filter wings by EN certification."
+    />
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.ico" />
+
+    <script type="module" crossorigin src="/assets/wings-BCwfKb4R.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/utils-DSYMFQRX.js">
     <link rel="stylesheet" crossorigin href="/assets/utils-CsEKMjEE.css">
   </head>
+
   <body>
     <div id="main-header"></div>
 
     <main>
-      <h1>Paragliding Wing Explorer</h1>
+      <section class="page-title">
+        <h1>Paragliding Wing Explorer</h1>
 
-      <div id="wing-filters"></div>
-      <div id="wing-list"></div>
+        <p>
+          Search and explore different paragliding wings by manufacturer, model,
+          and certification.
+        </p>
+      </section>
+
+      <section aria-label="Wing search and filters">
+        <div class="filter-container">
+          <input
+            type="search"
+            id="wing-search"
+            placeholder="Search wing models..."
+            aria-label="Search wing models"
+          />
+
+          <select
+            id="certification-filter"
+            aria-label="Filter by certification"
+          >
+            <option value="all">All Certifications</option>
+            <option value="EN-A">EN-A</option>
+          </select>
+        </div>
+      </section>
+
+      <p id="wing-status" role="status"></p>
+
+      <!-- JavaScript creates the cards here -->
+      <section id="wing-list" aria-label="Paragliding wings"></section>
     </main>
 
     <div id="main-footer"></div>

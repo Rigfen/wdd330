@@ -26,15 +26,13 @@ async function loadWings() {
   }
 }
 
-
 function displayWings(wings) {
   const wingList = document.querySelector("#wing-list");
   const status = document.querySelector("#wing-status");
 
   wingList.replaceChildren();
 
-  status.textContent =
-    `${wings.length} wing${wings.length === 1 ? "" : "s"} found`;
+  status.textContent = `${wings.length} wing${wings.length === 1 ? "" : "s"} found`;
 
   if (wings.length === 0) {
     status.textContent = "No wings match your search.";
@@ -58,8 +56,7 @@ function displayWings(wings) {
 
     // Manufacturer and model
     const title = document.createElement("h3");
-    title.textContent =
-      `${wing.manufacturer} ${wing.model}`;
+    title.textContent = `${wing.manufacturer} ${wing.model}`;
 
     // Certification
     const certification = document.createElement("span");
@@ -75,12 +72,7 @@ function displayWings(wings) {
     description.textContent = wing.description;
 
     // Put everything into the card
-    content.append(
-      title,
-      certification,
-      category,
-      description
-    );
+    content.append(title, certification, category, description);
 
     card.append(image, content);
     wingList.append(card);
