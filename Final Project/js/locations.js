@@ -1,4 +1,3 @@
-
 import { loadHeaderFooter } from "./utils.js";
 import { getLaunchSites, getElevation } from "./api.js";
 
@@ -8,9 +7,7 @@ const status = document.querySelector("#location-status");
 const list = document.querySelector("#location-list");
 const details = document.querySelector("#location-details");
 
-
 const map = L.map("map").setView([46.95, 7.0], 9);
-
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
@@ -30,20 +27,15 @@ async function showSiteDetails(site) {
 
   const coordinates = document.createElement("p");
   coordinates.textContent =
-    `Coordinates: ${site.latitude.toFixed(4)}, ` +
-    site.longitude.toFixed(4);
+    `Coordinates: ${site.latitude.toFixed(4)}, ` + site.longitude.toFixed(4);
 
   const elevationText = document.createElement("p");
   elevationText.textContent = "Loading elevation...";
 
   details.append(heading, coordinates, elevationText);
 
-
   try {
-    const elevation = await getElevation(
-      site.latitude,
-      site.longitude
-    );
+    const elevation = await getElevation(site.latitude, site.longitude);
 
     elevationText.textContent =
       elevation === null
@@ -51,38 +43,29 @@ async function showSiteDetails(site) {
         : `Elevation: ${elevation} metres`;
   } catch (error) {
     console.error("Elevation API error:", error);
-    elevationText.textContent =
-      `Unable to retrieve elevation: ${error.message}`;
+    elevationText.textContent = `Unable to retrieve elevation: ${error.message}`;
   }
 }
-
 
 function displaySites(sites) {
   list.replaceChildren();
   markers.clearLayers();
 
   const validSites = sites.filter(
-    (site) =>
-      Number.isFinite(site.latitude) &&
-      Number.isFinite(site.longitude)
+    (site) => Number.isFinite(site.latitude) && Number.isFinite(site.longitude),
   );
 
   validSites.forEach((site) => {
-    const marker = L.marker([
-      site.latitude,
-      site.longitude,
-    ]).addTo(markers);
+    const marker = L.marker([site.latitude, site.longitude]).addTo(markers);
 
-    
     const popupName = document.createElement("span");
-popupName.textContent = site.name;
-marker.bindPopup(popupName);
+    popupName.textContent = site.name;
+    marker.bindPopup(popupName);
 
     marker.on("click", () => {
       showSiteDetails(site);
     });
 
-    
     const card = document.createElement("article");
     card.className = "location-card";
 
@@ -91,18 +74,14 @@ marker.bindPopup(popupName);
 
     const coordinates = document.createElement("p");
     coordinates.textContent =
-      `${site.latitude.toFixed(4)}, ` +
-      site.longitude.toFixed(4);
+      `${site.latitude.toFixed(4)}, ` + site.longitude.toFixed(4);
 
     const button = document.createElement("button");
     button.className = "btn";
     button.textContent = "View on Map";
 
     button.addEventListener("click", () => {
-      map.setView(
-        [site.latitude, site.longitude],
-        13
-      );
+      map.setView([site.latitude, site.longitude], 13);
 
       marker.openPopup();
       showSiteDetails(site);
@@ -117,7 +96,6 @@ marker.bindPopup(popupName);
   });
 
   if (validSites.length > 0) {
-    
     map.fitBounds(markers.getBounds(), {
       padding: [30, 30],
       maxZoom: 13,
@@ -126,7 +104,6 @@ marker.bindPopup(popupName);
 
   return validSites.length;
 }
-
 
 async function loadSites() {
   status.textContent = "Loading launch sites from OpenStreetMap...";
@@ -143,7 +120,6 @@ async function loadSites() {
   } catch (error) {
     console.error("Overpass API error:", error);
 
-    
     status.textContent =
       `Unable to load launch sites: ${error.message}. ` +
       "The map is still available.";

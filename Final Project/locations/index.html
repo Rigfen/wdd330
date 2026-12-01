@@ -5,34 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SkyRidge | Launch Sites</title>
     <link rel="stylesheet" href="/css/style.css" />
-    
-    <link rel="icon" type="image/svg+xml" href="/public/images/favicon.ico" />
 
+    <link rel="icon" type="image/svg+xml" href="/public/images/favicon.ico" />
+    <link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
+
     <script type="module" src="/js/locations.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   </head>
   <body>
     <div id="main-header"></div>
 
-   <main>
-  <section class="page-title">
-    <h1>Paragliding Launch Site Finder</h1>
-    <p>Explore real paragliding launch sites and their terrain elevations.</p>
-  </section>
+    <main>
+      <section class="page-title">
+        <h1>Paragliding Launch Site Finder</h1>
+        <p>
+          Explore real paragliding launch sites and their terrain elevations.
+        </p>
+      </section>
 
-  
-  <p id="location-status" role="status"></p>
+      <p id="location-status" role="status"></p>
 
-  <div id="map"></div>
+      <div id="map"></div>
 
-  
-  <div id="location-details"></div>
+<p id="location-status" role="status"></p>
 
-  
-  <section id="location-list" aria-label="Launch site results"></section>
-</main>
+<section id="location-details">
+  <h2>Launch Site Details</h2>
+  <p>Select a location on the map to see its information.</p>
+</section>
+
+<section id="location-list"></section>
+    </main>
 
     <div id="main-footer"></div>
   </body>

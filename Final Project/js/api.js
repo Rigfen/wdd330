@@ -1,4 +1,3 @@
-
 const OVERPASS_URL = "https://overpass.private.coffee/api/interpreter";
 const ELEVATION_URL = "https://api.open-meteo.com/v1/elevation";
 
@@ -37,26 +36,23 @@ export async function getLaunchSites() {
     }))
     .filter(
       (site) =>
-        Number.isFinite(site.latitude) &&
-        Number.isFinite(site.longitude)
+        Number.isFinite(site.latitude) && Number.isFinite(site.longitude),
     );
 }
 
-
 export async function getElevation(latitude, longitude) {
   const url =
-    `${ELEVATION_URL}?latitude=${latitude}` +
-    `&longitude=${longitude}`;
+    `${ELEVATION_URL}?latitude=${latitude}` + `&longitude=${longitude}`;
 
   const response = await fetch(url);
 
   if (!response.ok) {
-  const errorText = await response.text();
+    const errorText = await response.text();
 
-  throw new Error(
-    `Overpass API error ${response.status}: ${errorText.slice(0, 200)}`
-  );
-}
+    throw new Error(
+      `Overpass API error ${response.status}: ${errorText.slice(0, 200)}`,
+    );
+  }
 
   const data = await response.json();
 
