@@ -42,7 +42,7 @@ export async function getLaunchSites() {
     );
 }
 
-// API 2: Get elevation for coordinates
+
 export async function getElevation(latitude, longitude) {
   const url =
     `${ELEVATION_URL}?latitude=${latitude}` +
@@ -51,8 +51,12 @@ export async function getElevation(latitude, longitude) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error(`Elevation API error: ${response.status}`);
-  }
+  const errorText = await response.text();
+
+  throw new Error(
+    `Overpass API error ${response.status}: ${errorText.slice(0, 200)}`
+  );
+}
 
   const data = await response.json();
 
