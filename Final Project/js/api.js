@@ -1,4 +1,4 @@
-const OVERPASS_URL = "/overpass/api/interpreter";
+const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 const ELEVATION_URL = "https://api.open-meteo.com/v1/elevation";
 
 
