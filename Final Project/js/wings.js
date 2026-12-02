@@ -4,7 +4,6 @@ loadHeaderFooter().catch(console.error);
 
 let allWings = [];
 
-// Load the wing JSON file
 async function loadWings() {
   const status = document.querySelector("#wing-status");
 
@@ -40,38 +39,30 @@ function displayWings(wings) {
   }
 
   wings.forEach((wing) => {
-    // Create the wing card
     const card = document.createElement("article");
     card.className = "wing-card";
 
-    // Create the wing picture
     const image = document.createElement("img");
     image.src = wing.image;
     image.alt = `${wing.manufacturer} ${wing.model} paraglider`;
     image.loading = "lazy";
 
-    // Create card content
     const content = document.createElement("div");
     content.className = "card-content";
 
-    // Manufacturer and model
     const title = document.createElement("h3");
     title.textContent = `${wing.manufacturer} ${wing.model}`;
 
-    // Certification
     const certification = document.createElement("span");
     certification.className = "certification";
     certification.textContent = wing.certification;
 
-    // Category
     const category = document.createElement("p");
     category.textContent = `Category: ${wing.category}`;
 
-    // Description
     const description = document.createElement("p");
     description.textContent = wing.description;
 
-    // Put everything into the card
     content.append(title, certification, category, description);
 
     card.append(image, content);
@@ -79,7 +70,6 @@ function displayWings(wings) {
   });
 }
 
-// Search and filter wings
 function filterWings() {
   const search = document
     .querySelector("#wing-search")
@@ -102,13 +92,11 @@ function filterWings() {
   displayWings(filtered);
 }
 
-// Listen for search and filter changes
 document.querySelector("#wing-search").addEventListener("input", filterWings);
 
 document
   .querySelector("#certification-filter")
   .addEventListener("change", filterWings);
 
-// Start the page
 loadWings();
 card.append(content);

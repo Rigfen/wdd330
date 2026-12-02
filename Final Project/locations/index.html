@@ -8,9 +8,9 @@
 
     <link rel="icon" type="image/svg+xml" href="/public/images/favicon.ico" />
     <link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script type="module" src="/js/locations.js"></script>
@@ -23,22 +23,64 @@
       <section class="page-title">
         <h1>Paragliding Launch Site Finder</h1>
         <p>
-          Explore real paragliding launch sites and their terrain elevations.
+          Enter coordinates to find paragliding launch sites within a 10-mile
+          radius.
         </p>
       </section>
 
-      <p id="location-status" role="status"></p>
+      <form id="location-search-form" class="coordinate-form">
+        <div>
+          <label for="latitude">Latitude</label>
+          <input
+            type="number"
+            id="latitude"
+            name="latitude"
+            min="-90"
+            max="90"
+            step="any"
+            value="46.6863"
+            required
+          />
+        </div>
 
-      <div id="map"></div>
+        <div>
+          <label for="longitude">Longitude</label>
+          <input
+            type="number"
+            id="longitude"
+            name="longitude"
+            min="-180"
+            max="180"
+            step="any"
+            value="7.8632"
+            required
+          />
+        </div>
 
-<p id="location-status" role="status"></p>
+        <button type="submit" class="btn" id="search-sites">
+          Search Launch Sites
+        </button>
+      </form>
 
-<section id="location-details">
-  <h2>Launch Site Details</h2>
-  <p>Select a location on the map to see its information.</p>
-</section>
+      <p>Search radius: <strong>10 miles</strong></p>
 
-<section id="location-list"></section>
+      <p id="location-status" role="status">
+        Enter coordinates and select Search Launch Sites.
+      </p>
+
+      <div id="map" aria-label="Interactive launch site map"></div>
+
+      <section id="location-details">
+        <h2>Launch Site Details</h2>
+        <p>Select a launch site marker to view its elevation.</p>
+      </section>
+
+      <h2>Launch Sites Found</h2>
+
+      <section
+        id="location-list"
+        aria-label="Launch site search results"
+      ></section>
     </main>
 
     <div id="main-footer"></div>
