@@ -3,7 +3,7 @@ const ELEVATION_URL = "https://api.open-meteo.com/v1/elevation";
 
 
 export async function getLaunchSites(latitude, longitude) {
-  const radiusMiles = 10;
+  const radiusMiles = 100;
 
   // Calculate a bounding box around the coordinates.
   const latOffset = radiusMiles / 69;

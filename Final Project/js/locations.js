@@ -11,7 +11,7 @@ const list = document.querySelector("#location-list");
 const details = document.querySelector("#location-details");
 const searchButton = document.querySelector("#search-sites");
 
-const RADIUS_METRES = 16093.44;
+const RADIUS_METRES = 160934.4;
 
 // Create the map immediately.
 const map = L.map("map").setView([46.6863, 7.8632], 10);
