@@ -53,7 +53,31 @@ export async function getLaunchSites(latitude, longitude) {
       throw new Error(`Overpass HTTP ${response.status}`);
     }
 
-    const data = await response.json();
+    
+const responseText = await response.text();
+
+console.log("Overpass HTTP status:", response.status);
+console.log("Overpass response length:", responseText.length);
+console.log("Overpass response preview:", responseText.slice(0, 300));
+
+if (!responseText.trim()) {
+  throw new Error(
+    `Overpass returned an empty response (HTTP ${response.status}).`
+  );
+}
+
+let data;
+
+try {
+  data = JSON.parse(responseText);
+} catch (error) {
+  console.error("Invalid Overpass response:", error);
+
+  throw new Error(
+    "Overpass returned incomplete or invalid JSON."
+  );
+}
+
 
     if (data.remark) {
       throw new Error(data.remark);
