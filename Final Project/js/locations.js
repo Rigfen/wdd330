@@ -154,7 +154,7 @@ async function searchLaunchSites(event) {
     "Select a launch site marker to view its elevation.";
   details.append(instruction);
 
-  status.textContent = "Searching within 10 miles...";
+  status.textContent = "Searching within 100 miles...";
   searchButton.disabled = true;
   searchButton.textContent = "Searching...";
 
