@@ -191,17 +191,28 @@ function displaySites(sites) {
       saveButton.disabled = saved;
     }
 
-    saveButton.addEventListener("click", () => {
-      try {
-        if (saveLocation(site)) {
-          updateSaveButton();
-          status.textContent = `${site.name} saved to Favorites!`;
-        }
-      } catch (error) {
-        console.error("Save failed:", error);
-        status.textContent = "Unable to save this location.";
-      }
-    });
+  
+saveButton.addEventListener("click", () => {
+  const favoriteSite = {
+    id: site.id,
+    name: site.name,
+    latitude: site.latitude,
+    longitude: site.longitude,
+  };
+
+  try {
+    if (saveLocation(favoriteSite)) {
+      updateSaveButton();
+      status.textContent = `${site.name} saved to Favorites!`;
+    } else {
+      status.textContent = "This launch site is already saved.";
+    }
+  } catch (error) {
+    console.error("Save failed:", error);
+    status.textContent = "Unable to save this launch site.";
+  }
+});
+
 
     updateSaveButton();
 
@@ -267,30 +278,3 @@ async function searchLaunchSites(event) {
 
 form.addEventListener("submit", searchLaunchSites);
 
-// Save coordinates entered by the visitor
-if (saveCoordinatesButton) {
-  saveCoordinatesButton.addEventListener("click", () => {
-    const coordinates = getCoordinates();
-    if (!coordinates) return;
-
-    const { latitude, longitude } = coordinates;
-
-    const location = {
-      id: `custom-${latitude.toFixed(6)}-${longitude.toFixed(6)}`,
-      name: `Custom Location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`,
-      latitude,
-      longitude,
-    };
-
-    try {
-      const saved = saveLocation(location);
-
-      status.textContent = saved
-        ? "Your coordinates were saved to Favorites!"
-        : "These coordinates are already saved.";
-    } catch (error) {
-      console.error("Save failed:", error);
-      status.textContent = "Unable to save these coordinates.";
-    }
-  });
-}
