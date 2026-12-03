@@ -1,33 +1,36 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkyRidge | Launch Sites</title>
+
+    <title>SkyRidge | Favorites</title>
+
+    <meta
+      name="description"
+      content="View and manage your saved paragliding launch sites."
+    />
+
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
     <link rel="stylesheet" href="/css/style.css" />
 
-    <link rel="icon" type="image/svg+xml" href="/public/images/favicon.ico" />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-    <script type="module" src="/js/locations.js"></script>
     <script type="module" src="/js/favorites.js"></script>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   </head>
+
   <body>
     <div id="main-header"></div>
 
- <main>
-    <section class="saved-locations-section">
-  <h2>My Saved Launch Sites</h2>
-  <p>Launch sites and coordinates you've saved.</p>
+    <main>
+      <section class="page-title">
+        <h1>My Favorite Launch Sites</h1>
+        <p>View and manage your saved paragliding launch sites.</p>
+      </section>
 
-  <div id="saved-location-list"></div>
-</section>
- </main>
+      <section class="saved-locations-section">
+        <div id="saved-location-list"></div>
+      </section>
+    </main>
 
     <div id="main-footer"></div>
   </body>
