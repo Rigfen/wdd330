@@ -1,21 +1,76 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SkyRidge | Equipment</title>
+
+    <title>SkyRidge | Paragliding Equipment</title>
+
+    <meta
+      name="description"
+      content="Explore paragliding wings, harnesses, helmets, reserve parachutes, and flying equipment."
+    />
+
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
     <link rel="stylesheet" href="/css/style.css" />
-    <link rel="icon" type="image/svg+xml" href="/public/images/favicon.ico" />
-    <script type="module" src="/js/equipment.js"></script>
+
+    <script type="module" src="/js/wings.js"></script>
+<script type="module" src="/js/equipment.js"></script>
   </head>
+
   <body>
     <div id="main-header"></div>
 
     <main>
-      <h1>Paragliding Equipment</h1>
+      <section class="page-title">
+        <h1>Paragliding Equipment Explorer</h1>
+        <p>
+          Browse paragliding wings, harnesses, helmets,
+          reserve parachutes, and other flying equipment.
+        </p>
+      </section>
 
-      <div id="equipment-filters"></div>
-      <div id="equipment-list"></div>
+      <section class="filter-container" aria-label="Equipment filters">
+        <input
+          type="search"
+          id="equipment-search"
+          placeholder="Search wings and equipment..."
+          aria-label="Search wings and equipment"
+        />
+
+        <select
+          id="equipment-filter"
+          aria-label="Filter equipment category"
+        >
+          <option value="all">All Equipment</option>
+          <option value="Wings">Wings</option>
+          <option value="Harnesses">Harnesses</option>
+          <option value="Safety">Safety</option>
+          <option value="Instruments">Instruments</option>
+          <option value="Communication">Communication</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+
+        <select
+          id="certification-filter"
+          aria-label="Filter wing certification"
+        >
+          <option value="all">All Certifications</option>
+          <option value="EN-A">EN-A</option>
+          <option value="EN-B">EN-B</option>
+          <option value="EN-C">EN-C</option>
+          <option value="EN-D">EN-D</option>
+        </select>
+      </section>
+
+      <p id="equipment-status" role="status"></p>
+
+      <section
+        id="equipment-list"
+        aria-label="Paragliding equipment results"
+      ></section>
     </main>
 
     <div id="main-footer"></div>

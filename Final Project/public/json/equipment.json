@@ -1,0 +1,195 @@
+
+[
+  {
+    "id": 1,
+    "name": "Beginner Comfort Harness",
+    "category": "Harnesses",
+    "type": "Training Harness",
+    "description": "An upright harness designed to illustrate comfortable seating and support for student pilots.",
+    "image": "/images/equipment/harness.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Reversible Hiking Harness",
+    "category": "Harnesses",
+    "type": "Reversible Harness",
+    "description": "A harness that converts into a backpack for carrying equipment to launch sites.",
+    "image": "/images/equipment/harness.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Lightweight Mountain Harness",
+    "category": "Harnesses",
+    "type": "Lightweight Harness",
+    "description": "A compact harness concept for pilots interested in hike-and-fly adventures.",
+    "image": "/images/equipment/harness.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Cross-Country Pod Harness",
+    "category": "Harnesses",
+    "type": "Pod Harness",
+    "description": "An enclosed-leg harness concept used to illustrate cross-country flying equipment.",
+    "image": "/images/equipment/harness.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Open-Face Flight Helmet",
+    "category": "Safety",
+    "type": "Helmet",
+    "description": "An open-face helmet design that provides head protection while allowing good visibility.",
+    "image": "/images/equipment/helmet.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Full-Face Flight Helmet",
+    "category": "Safety",
+    "type": "Helmet",
+    "description": "A full-face helmet design offering additional coverage around the jaw and face.",
+    "image": "/images/equipment/helmet.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Lightweight Flight Helmet",
+    "category": "Safety",
+    "type": "Helmet",
+    "description": "A lightweight helmet concept for reducing equipment weight while maintaining appropriate protection.",
+    "image": "/images/equipment/helmet.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Ventilated Flight Helmet",
+    "category": "Safety",
+    "type": "Helmet",
+    "description": "A helmet design featuring ventilation openings to help improve airflow.",
+    "image": "/images/equipment/helmet.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Basic Audio Variometer",
+    "category": "Instruments",
+    "type": "Variometer",
+    "description": "An instrument that provides audible feedback about climbing and sinking.",
+    "image": "/images/equipment/variometer.jpg"
+  },
+  {
+    "id": 14,
+    "name": "GPS Variometer",
+    "category": "Instruments",
+    "type": "Variometer",
+    "description": "A flight instrument combining vertical-speed information with GPS positioning.",
+    "image": "/images/equipment/variometer.jpg"
+  },
+  {
+    "id": 15,
+    "name": "Cross-Country Flight Computer",
+    "category": "Instruments",
+    "type": "Flight Computer",
+    "description": "An advanced flight instrument concept for navigation and flight-data display.",
+    "image": "/images/equipment/variometer.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Mini Flight Variometer",
+    "category": "Instruments",
+    "type": "Variometer",
+    "description": "A compact instrument providing basic audio and vertical-speed feedback.",
+    "image": "/images/equipment/variometer.jpg"
+  },
+  {
+    "id": 17,
+    "name": "Handheld Flight Radio",
+    "category": "Communication",
+    "type": "Radio",
+    "description": "A portable radio for communicating with instructors or other pilots on permitted frequencies.",
+    "image": "/images/equipment/radio.jpg"
+  },
+  {
+    "id": 18,
+    "name": "Compact Flight Radio",
+    "category": "Communication",
+    "type": "Radio",
+    "description": "A smaller handheld radio concept for carrying during flying activities.",
+    "image": "/images/equipment/radio.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Radio Headset System",
+    "category": "Communication",
+    "type": "Radio Accessory",
+    "description": "A headset and microphone arrangement for hands-free communication with a compatible radio.",
+    "image": "/images/equipment/radio.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Remote Speaker Microphone",
+    "category": "Communication",
+    "type": "Radio Accessory",
+    "description": "An external speaker and microphone accessory for a compatible handheld radio.",
+    "image": "/images/equipment/radio.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Lightweight Flying Gloves",
+    "category": "Clothing",
+    "type": "Gloves",
+    "description": "Light gloves designed to provide hand protection during mild-weather flying.",
+    "image": "/images/equipment/gloves.jpg"
+  },
+  {
+    "id": 22,
+    "name": "Insulated Winter Flying Gloves",
+    "category": "Clothing",
+    "type": "Gloves",
+    "description": "Insulated gloves intended to provide protection during cold-weather flying.",
+    "image": "/images/equipment/gloves.jpg"
+  },
+  {
+    "id": 23,
+    "name": "Wind-Resistant Flying Gloves",
+    "category": "Clothing",
+    "type": "Gloves",
+    "description": "Gloves featuring wind-resistant materials for exposed flying conditions.",
+    "image": "/images/equipment/gloves.jpg"
+  },
+  {
+    "id": 24,
+    "name": "Reinforced Flying Gloves",
+    "category": "Clothing",
+    "type": "Gloves",
+    "description": "Gloves with reinforced contact areas for handling equipment and lines.",
+    "image": "/images/equipment/gloves.jpg"
+  },
+  {
+    "id": 25,
+    "name": "Supportive Flying Boots",
+    "category": "Clothing",
+    "type": "Boots",
+    "description": "Footwear with ankle support for takeoff, landing, and walking.",
+    "image": "/images/equipment/boots.jpg"
+  },
+  {
+    "id": 26,
+    "name": "Lightweight Hiking Boots",
+    "category": "Clothing",
+    "type": "Boots",
+    "description": "Lightweight hiking footwear for walking to launch sites and moving over varied terrain.",
+    "image": "/images/equipment/boots.jpg"
+  },
+  {
+    "id": 27,
+    "name": "Waterproof Flying Boots",
+    "category": "Clothing",
+    "type": "Boots",
+    "description": "Weather-resistant footwear designed for wet ground and changing outdoor conditions.",
+    "image": "/images/equipment/boots.jpg"
+  },
+  {
+    "id": 28,
+    "name": "Mountain Approach Boots",
+    "category": "Clothing",
+    "type": "Boots",
+    "description": "Sturdy footwear for walking across uneven terrain before and after flying.",
+    "image": "/images/equipment/boots.jpg"
+  }
+]
