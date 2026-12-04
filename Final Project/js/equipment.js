@@ -1,4 +1,3 @@
-
 import { loadHeaderFooter } from "./utils.js";
 
 loadHeaderFooter().catch(console.error);
@@ -73,11 +72,9 @@ async function loadEquipment() {
   displayEquipment(allEquipment);
 
   if (errors.length > 0) {
-    status.textContent +=
-      ` — Could not load: ${errors.join(", ")}`;
+    status.textContent += ` — Could not load: ${errors.join(", ")}`;
   }
 }
-
 
 // Display equipment cards
 function displayEquipment(items) {
@@ -86,8 +83,7 @@ function displayEquipment(items) {
 
   list.replaceChildren();
 
-  status.textContent =
-    `${items.length} item${items.length === 1 ? "" : "s"} found`;
+  status.textContent = `${items.length} item${items.length === 1 ? "" : "s"} found`;
 
   if (items.length === 0) {
     status.textContent = "No equipment matches your search.";
@@ -149,9 +145,7 @@ function filterEquipment() {
 
   const category = document.querySelector("#equipment-filter").value;
 
-  const certification = document.querySelector(
-    "#certification-filter"
-  ).value;
+  const certification = document.querySelector("#certification-filter").value;
 
   const filtered = allEquipment.filter((item) => {
     const searchableText = `
@@ -162,22 +156,14 @@ function filterEquipment() {
 
     const matchesSearch = searchableText.includes(search);
 
-    const matchesCategory =
-      category === "all" || item.category === category;
+    const matchesCategory = category === "all" || item.category === category;
 
     // Certification only applies to wings.
     const matchesCertification =
       certification === "all" ||
-      (
-        item.category === "Wings" &&
-        item.certification === certification
-      );
+      (item.category === "Wings" && item.certification === certification);
 
-    return (
-      matchesSearch &&
-      matchesCategory &&
-      matchesCertification
-    );
+    return matchesSearch && matchesCategory && matchesCertification;
   });
 
   displayEquipment(filtered);

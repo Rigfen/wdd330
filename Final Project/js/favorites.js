@@ -1,4 +1,3 @@
-
 import { loadHeaderFooter } from "./utils.js";
 
 loadHeaderFooter().catch(console.error);
@@ -6,7 +5,6 @@ loadHeaderFooter().catch(console.error);
 const STORAGE_KEY = "skyridge-saved-locations";
 
 const savedLocationList = document.querySelector("#saved-location-list");
-
 
 function getSavedLocations() {
   try {
@@ -18,15 +16,11 @@ function getSavedLocations() {
   }
 }
 
-
 function removeSavedLocation(id) {
-  const updated = getSavedLocations().filter(
-    (location) => location.id !== id
-  );
+  const updated = getSavedLocations().filter((location) => location.id !== id);
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 }
-
 
 function displaySavedLocations() {
   const locations = getSavedLocations();
@@ -65,7 +59,6 @@ function displaySavedLocations() {
     mapLink.target = "_blank";
     mapLink.rel = "noopener noreferrer";
 
-    
     const removeButton = document.createElement("button");
     removeButton.className = "btn";
     removeButton.textContent = "Remove";

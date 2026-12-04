@@ -1,4 +1,3 @@
-
 import { loadHeaderFooter } from "./utils.js";
 import { getLaunchSites, getElevation } from "./api.js";
 
@@ -48,10 +47,7 @@ const saveCoordinatesButton = document.querySelector("#save-coordinates");
 const startingLatitude = Number(latitudeInput.value);
 const startingLongitude = Number(longitudeInput.value);
 
-const map = L.map("map").setView(
-  [startingLatitude, startingLongitude],
-  8
-);
+const map = L.map("map").setView([startingLatitude, startingLongitude], 8);
 
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 19,
@@ -62,16 +58,13 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const markers = L.featureGroup().addTo(map);
 
 // Display the search radius
-const searchCircle = L.circle(
-  [startingLatitude, startingLongitude],
-  {
-    radius: RADIUS_METRES,
-    color: "#176b87",
-    fillColor: "#64ccc5",
-    fillOpacity: 0.12,
-    weight: 2,
-  }
-).addTo(map);
+const searchCircle = L.circle([startingLatitude, startingLongitude], {
+  radius: RADIUS_METRES,
+  color: "#176b87",
+  fillColor: "#64ccc5",
+  fillOpacity: 0.12,
+  weight: 2,
+}).addTo(map);
 
 map.fitBounds(searchCircle.getBounds());
 
@@ -112,8 +105,7 @@ async function showSiteDetails(site) {
 
   const coordinates = document.createElement("p");
   coordinates.textContent =
-    `Coordinates: ${site.latitude.toFixed(5)}, ` +
-    site.longitude.toFixed(5);
+    `Coordinates: ${site.latitude.toFixed(5)}, ` + site.longitude.toFixed(5);
 
   const elevationText = document.createElement("p");
   elevationText.textContent = "Loading elevation...";
@@ -121,10 +113,7 @@ async function showSiteDetails(site) {
   details.append(heading, coordinates, elevationText);
 
   try {
-    const elevation = await getElevation(
-      site.latitude,
-      site.longitude
-    );
+    const elevation = await getElevation(site.latitude, site.longitude);
 
     elevationText.textContent =
       elevation === null
@@ -142,10 +131,7 @@ function displaySites(sites) {
   markers.clearLayers();
 
   sites.forEach((site) => {
-    const marker = L.marker([
-      site.latitude,
-      site.longitude,
-    ]).addTo(markers);
+    const marker = L.marker([site.latitude, site.longitude]).addTo(markers);
 
     const popupName = document.createElement("span");
     popupName.textContent = site.name;
@@ -163,8 +149,7 @@ function displaySites(sites) {
 
     const coordinates = document.createElement("p");
     coordinates.textContent =
-      `${site.latitude.toFixed(5)}, ` +
-      site.longitude.toFixed(5);
+      `${site.latitude.toFixed(5)}, ` + site.longitude.toFixed(5);
 
     // View site on map
     const viewButton = document.createElement("button");
@@ -191,28 +176,26 @@ function displaySites(sites) {
       saveButton.disabled = saved;
     }
 
-  
-saveButton.addEventListener("click", () => {
-  const favoriteSite = {
-    id: site.id,
-    name: site.name,
-    latitude: site.latitude,
-    longitude: site.longitude,
-  };
+    saveButton.addEventListener("click", () => {
+      const favoriteSite = {
+        id: site.id,
+        name: site.name,
+        latitude: site.latitude,
+        longitude: site.longitude,
+      };
 
-  try {
-    if (saveLocation(favoriteSite)) {
-      updateSaveButton();
-      status.textContent = `${site.name} saved to Favorites!`;
-    } else {
-      status.textContent = "This launch site is already saved.";
-    }
-  } catch (error) {
-    console.error("Save failed:", error);
-    status.textContent = "Unable to save this launch site.";
-  }
-});
-
+      try {
+        if (saveLocation(favoriteSite)) {
+          updateSaveButton();
+          status.textContent = `${site.name} saved to Favorites!`;
+        } else {
+          status.textContent = "This launch site is already saved.";
+        }
+      } catch (error) {
+        console.error("Save failed:", error);
+        status.textContent = "Unable to save this launch site.";
+      }
+    });
 
     updateSaveButton();
 
@@ -240,8 +223,7 @@ async function searchLaunchSites(event) {
 
   details.replaceChildren();
   const message = document.createElement("p");
-  message.textContent =
-    "Select a launch site marker to view its elevation.";
+  message.textContent = "Select a launch site marker to view its elevation.";
   details.append(message);
 
   status.textContent = "Searching for launch sites within 100 miles...";
@@ -254,10 +236,7 @@ async function searchLaunchSites(event) {
     // Keep markers inside the 100-mile circle
     const nearbySites = sites.filter((site) => {
       return (
-        map.distance(
-          centre,
-          [site.latitude, site.longitude]
-        ) <= RADIUS_METRES
+        map.distance(centre, [site.latitude, site.longitude]) <= RADIUS_METRES
       );
     });
 
@@ -277,4 +256,3 @@ async function searchLaunchSites(event) {
 }
 
 form.addEventListener("submit", searchLaunchSites);
-

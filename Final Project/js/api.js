@@ -1,15 +1,13 @@
 const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 const ELEVATION_URL = "https://api.open-meteo.com/v1/elevation";
 
-
 export async function getLaunchSites(latitude, longitude) {
   const radiusMiles = 100;
 
   // Calculate a bounding box around the coordinates.
   const latOffset = radiusMiles / 69;
   const lonOffset =
-    radiusMiles /
-    (69 * Math.max(0.01, Math.cos(latitude * Math.PI / 180)));
+    radiusMiles / (69 * Math.max(0.01, Math.cos((latitude * Math.PI) / 180)));
 
   const south = Math.max(-90, latitude - latOffset);
   const north = Math.min(90, latitude + latOffset);
@@ -53,31 +51,27 @@ export async function getLaunchSites(latitude, longitude) {
       throw new Error(`Overpass HTTP ${response.status}`);
     }
 
-    
-const responseText = await response.text();
+    const responseText = await response.text();
 
-console.log("Overpass HTTP status:", response.status);
-console.log("Overpass response length:", responseText.length);
-console.log("Overpass response preview:", responseText.slice(0, 300));
+    console.log("Overpass HTTP status:", response.status);
+    console.log("Overpass response length:", responseText.length);
+    console.log("Overpass response preview:", responseText.slice(0, 300));
 
-if (!responseText.trim()) {
-  throw new Error(
-    `Overpass returned an empty response (HTTP ${response.status}).`
-  );
-}
+    if (!responseText.trim()) {
+      throw new Error(
+        `Overpass returned an empty response (HTTP ${response.status}).`,
+      );
+    }
 
-let data;
+    let data;
 
-try {
-  data = JSON.parse(responseText);
-} catch (error) {
-  console.error("Invalid Overpass response:", error);
+    try {
+      data = JSON.parse(responseText);
+    } catch (error) {
+      console.error("Invalid Overpass response:", error);
 
-  throw new Error(
-    "Overpass returned incomplete or invalid JSON."
-  );
-}
-
+      throw new Error("Overpass returned incomplete or invalid JSON.");
+    }
 
     if (data.remark) {
       throw new Error(data.remark);
@@ -93,7 +87,6 @@ try {
         continue;
       }
 
-      
       uniqueSites.set(`${site.type}-${site.id}`, {
         id: `${site.type}-${site.id}`,
         name: site.tags?.name || "Unnamed launch site",
@@ -106,9 +99,7 @@ try {
     return [...uniqueSites.values()];
   } catch (error) {
     if (error.name === "AbortError") {
-      throw new Error(
-        "Overpass did not respond within 25 seconds."
-      );
+      throw new Error("Overpass did not respond within 25 seconds.");
     }
 
     throw error;
@@ -116,7 +107,6 @@ try {
     clearTimeout(timeoutId);
   }
 }
-
 
 export async function getElevation(latitude, longitude) {
   const url =
